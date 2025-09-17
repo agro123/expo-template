@@ -1,29 +1,19 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { useFonts } from 'expo-font';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+import { Provider as AntDProvider } from '@ant-design/react-native';
+import { Stack } from "expo-router";
+import { Provider } from "react-redux";
+import { store } from "../config/redux/store";
 
-import { useColorScheme } from '@/hooks/useColorScheme';
-
-export default function RootLayout() {
-  const colorScheme = useColorScheme();
-  const [loaded] = useFonts({
-    SpaceMono: require('../assets/fonts/SpaceMono-Regular.ttf'),
-  });
-
-  if (!loaded) {
-    // Async font loading only occurs in development.
-    return null;
-  }
-
+export default function Layout() {
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="+not-found" />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <AntDProvider
+      theme={{
+        brand_primary: '#63ff52ff',   // Color global para botones, switches, etc.
+        color_link: '#ff2cdcff',      // Color de enlaces
+      }}
+    >
+      <Provider store={store}>
+        <Stack screenOptions={{ headerShown: false }}/>
+      </Provider>
+    </AntDProvider>
   );
 }

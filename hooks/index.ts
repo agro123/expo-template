@@ -1,0 +1,13 @@
+import {useDispatch, useSelector} from 'react-redux';
+import type {TypedUseSelectorHook} from 'react-redux';
+import type {RootState, AppDispatch} from '../config/redux/store';
+
+// Use throughout your app instead of plain `useDispatch` and `useSelector`
+export const useAppDispatch: () => AppDispatch = useDispatch;
+export const useAppSelector: TypedUseSelectorHook<RootState> = useSelector;
+
+export {default as useTranslate} from './useTranslate';
+export {default as usePagination} from './usePagination';
+export {default as useAppBars} from './useAppBars';
+export {default as useToastNotification} from './useToastNotification';
+export {default as useDimensions} from './useDimensions';
